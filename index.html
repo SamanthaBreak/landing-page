@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samantha Break · En construcción</title>
+<meta name="description" content="Samantha Break hace apps tranquilas y privadas. Pronto: Farola, un diario privado.">
+<link rel="icon" href="favicon.png" type="image/png">
+<style>
+  :root { --bg: #1b2140; --ink: #eceaf6; --muted: #a9aed0; --lamp: #f2c46d; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 32px 20px;
+    background: var(--bg); color: var(--ink);
+    font: 17px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 560px; text-align: center; }
+  .scene { width: min(100%, 520px); height: auto; image-rendering: pixelated; border-radius: 12px; display: block; margin: 0 auto 28px; }
+  h1 { margin: 0 0 6px; font-size: clamp(28px, 5vw, 40px); letter-spacing: -0.02em; }
+  .tag { margin: 0 0 22px; color: var(--muted); }
+  .soon { margin: 0 auto 8px; max-width: 46ch; }
+  .soon b { color: var(--lamp); }
+  footer { margin-top: 28px; font-size: 14px; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .scene { animation: in 1.2s ease-out both; }
+    @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img class="scene" src="farola-rincon.png" width="520" height="536"
+       alt="Pixel art: una persona y su gato miran el mar de noche desde una ventana, con la luna y las estrellas.">
+  <h1>Samantha Break</h1>
+  <p class="tag">Estamos construyendo algo tranquilo.</p>
+  <p class="soon">Pronto: <b>Farola</b>, un diario privado que vive en tu teléfono, cifrado y sin cuentas. Lo que escribís es solo tuyo.</p>
+  <footer>samanthabreak.com · en construcción</footer>
+</main>
+</body>
+</html>
