@@ -38,7 +38,7 @@
 
   nav { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 22px 24px; display: flex; align-items: center; gap: 28px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
-  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .brand img { width: 30px; height: 30px; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
   nav ul { list-style: none; display: flex; gap: 22px; margin: 0 0 0 auto; padding: 0; font-size: 15px; }
   nav ul a { text-decoration: none; opacity: .8; }
   nav ul a:hover { opacity: 1; }
@@ -53,7 +53,7 @@
   .btn.primary { background: var(--lamp); color: #2a2208; }
   .btn.ghost { border: 1px solid #ffffff40; }
   .scene-wrap { position: relative; }
-  .scene { width: 100%; max-width: 480px; margin-left: auto; image-rendering: pixelated; border-radius: 28px; box-shadow: 0 30px 80px #0008; }
+  .scene { width: 100%; height: auto; aspect-ratio: 520 / 536; max-width: 480px; margin-left: auto; image-rendering: pixelated; border-radius: 28px; box-shadow: 0 30px 80px #0008; }
   .glow { position: absolute; inset: 10% 5%; background: var(--lamp); filter: blur(90px); opacity: .18; border-radius: 50%; z-index: -1; }
 
   /* the organic, painted edge between night and paper */
@@ -61,7 +61,7 @@
 
   /* ---------- Profile ---------- */
   .profile { max-width: 760px; margin: -70px auto 0; padding: 0 24px; position: relative; z-index: 3; }
-  .avatar { width: 112px; height: 112px; border-radius: 30px; border: 6px solid var(--paper); background: var(--night); box-shadow: 0 10px 30px #1b214033; }
+  .avatar { width: 112px; height: 112px; aspect-ratio: 1; object-fit: cover; border-radius: 30px; border: 6px solid var(--paper); background: var(--night); box-shadow: 0 10px 30px #1b214033; }
   .who { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
   .who h2 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
   .handle { color: var(--muted); font-size: 15px; }
@@ -171,7 +171,7 @@
   <div class="wash a"></div><div class="wash b"></div><div class="wash c"></div>
 
   <nav>
-    <a class="brand" href="#"><img src="favicon.png" alt="">Samantha Break</a>
+    <a class="brand" href="#"><img src="img/farola.svg" alt="">Samantha Break</a>
     <ul>
       <li><a href="#apps">Apps</a></li>
       <li><a href="#novedades">Novedades</a></li>
@@ -207,7 +207,7 @@
 </header>
 
 <main class="profile">
-  <img class="avatar" src="favicon.png" alt="">
+  <img class="avatar" src="img/farola.svg" alt="">
   <div class="who">
     <div>
       <h2>Samantha Break</h2>
