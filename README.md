@@ -2,11 +2,10 @@
 
 The landing page for samanthabreak.com: one static HTML file, no build step. Served by GitHub Pages from `main` (`CNAME`).
 
-- `index.html`: the page, laid out like a social profile (night-sky hero with the menu inside it, watercolour waves, pinned apps, an updates feed without likes, values). User-facing copy in Rioplatense Spanish, voseo, gender-neutral. All motion stops under `prefers-reduced-motion` (CSS for the page, `pauseAnimations()` for the SVG waves).
-- `farola-rincon.png`: Farola's window nook at night, composed from the app's pixel-art layers (`farola/main/app/public/rincon/noche`) and scaled 4× with nearest neighbour.
-- `img/samantha-break-wordmark.svg`: the Samantha Break logo, the name in Great Vibes (SIL Open Font License; option A of the calligraphy sketches) turned into outlines, so it needs no web font. It is the menu's brand and stands where the profile avatar would.
-- `img/samantha-break.svg`: the «SB» monogram in the same letter, cream on the night blue, for the favicon, where the whole name does not fit.
-- `favicon.png` (64 px) and `apple-touch-icon.png` (180 px, full bleed): that icon rendered to PNG.
+- `index.html`: the page, laid out like a social profile (a sky hero with the menu inside it, light by day and dark by night, watercolour waves, pinned apps, an updates feed without likes, values). User-facing copy in Rioplatense Spanish, voseo, gender-neutral. All motion stops under `prefers-reduced-motion` (CSS for the page, `pauseAnimations()` for the SVG waves).
+- `img/rincon/<hour>.png`: Farola's window nook (sea, curls, lilac sweater, scarf, orange cat) at its five hours (`amanecer`, `dia`, `atardecer`, `anochecer`, `noche`), stacked from the app's pixel-art layers in the order of `farola/main/app/src/lib/rincon.ts` (`layersOf`) and scaled 4× with nearest neighbour. The page shows the hour outside (Farola's `hourAt`) and is light from dawn to sunset, dark at dusk and night; night is the default without JavaScript. Preview an hour with `?hora=dia`.
+- `img/samantha-break-wordmark.svg`: the Samantha Break logo, the name in Great Vibes (SIL Open Font License; option A of the calligraphy sketches) turned into outlines, so it needs no web font. The menu draws the same outlines inline, so they take the text colour: dark by day, cream by night.
+- `img/samantha-break.svg`: the small icon, for now the white poncho with a rose, lilac and lamp-yellow hem (Samantha is the family's big warm blanket; Break, the pause). Favicon and the avatar of the pinned post. `favicon.png` (64 px) and `apple-touch-icon.png` (180 px, full bleed) are it rendered to PNG.
 - `img/` (the rest): each app's icon, copied from its repo (Farola `app/public/icon.svg`, Segmenta `app/src-tauri/icons/icon.svg`, Follow Me `app/assets/icon-foreground.svg` on its `#2e6b4f` background, QiuAR Scan `apps/web/public/icon.svg`).
 
 Preview: open `index.html` in a browser.
