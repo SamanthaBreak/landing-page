@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Samantha Break: a white poncho laid flat, the hem banded in the brand's rose, lilac and lamp colours, with fringe. -->
+  <rect width="512" height="512" rx="116" fill="#1b2140"/>
+  <path d="M90.0 268.0l-14.0 20.0M108.0 286.4l-10.5 15.0M126.0 304.9l-14.0 20.0M144.0 323.3l-10.5 15.0M162.0 341.8l-14.0 20.0M180.0 360.2l-10.5 15.0M198.0 378.7l-14.0 20.0M216.0 397.1l-10.5 15.0M234.0 415.6l-14.0 20.0M252.0 434.0l-10.5 15.0" stroke="#f7f3ec" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M260.0 434.0l14.0 20.0M278.0 415.6l10.5 15.0M296.0 397.1l14.0 20.0M314.0 378.7l10.5 15.0M332.0 360.2l14.0 20.0M350.0 341.8l10.5 15.0M368.0 323.3l14.0 20.0M386.0 304.9l10.5 15.0M404.0 286.4l14.0 20.0M422.0 268.0l10.5 15.0" stroke="#f7f3ec" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M256 92 L428 262 L256 432 L84 262 Z" fill="#f7f3ec" stroke="#f7f3ec" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M256 92 L428 262 L256 432 Z" fill="#e4ddd0" opacity=".55"/>
+  <path d="M124 262 L256 392.4 L388 262" fill="none" stroke="#f0a8b8" stroke-width="14"/>
+  <path d="M146 262 L256 370.6 L366 262" fill="none" stroke="#b9a7e8" stroke-width="8"/>
+  <path d="M164 262 L256 352.8 L348 262" fill="none" stroke="#f2c46d" stroke-width="8"/>
+  <path d="M226 190 L286 190" stroke="#1b2140" stroke-width="16" stroke-linecap="round"/>
+</svg>
