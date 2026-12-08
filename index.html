@@ -40,7 +40,7 @@
 
   nav { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 22px 24px; display: flex; align-items: center; gap: 28px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
-  .brand img { width: 30px; height: 30px; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+  .brand img { height: 38px; width: auto; aspect-ratio: 598 / 104; }
   nav ul { list-style: none; display: flex; gap: 22px; margin: 0 0 0 auto; padding: 0; font-size: 15px; }
   nav ul a { text-decoration: none; opacity: .8; }
   nav ul a:hover { opacity: 1; }
@@ -63,7 +63,10 @@
 
   /* ---------- Profile ---------- */
   .profile { max-width: 760px; margin: -70px auto 0; padding: 0 24px; position: relative; z-index: 3; }
-  .avatar { width: 112px; height: 112px; aspect-ratio: 1; object-fit: cover; border-radius: 30px; border: 6px solid var(--paper); background: var(--night); box-shadow: 0 10px 30px #1b214033; }
+  /* the wordmark sits where a profile avatar would, overlapping the wave */
+  .avatar { display: inline-block; max-width: 100%; padding: 20px 30px; border-radius: 30px; border: 6px solid var(--paper); background: var(--night); box-shadow: 0 10px 30px #1b214033; }
+  .avatar img { width: min(300px, 64vw); height: auto; aspect-ratio: 598 / 104; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .who { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
   .who h2 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
   .handle { color: var(--muted); font-size: 15px; }
@@ -173,7 +176,7 @@
   <div class="wash a"></div><div class="wash b"></div><div class="wash c"></div>
 
   <nav>
-    <a class="brand" href="#"><img src="img/samantha-break.svg" alt="">Samantha Break</a>
+    <a class="brand" href="#"><img src="img/samantha-break-wordmark.svg" alt="Samantha Break"></a>
     <ul>
       <li><a href="#apps">Apps</a></li>
       <li><a href="#novedades">Novedades</a></li>
@@ -209,10 +212,10 @@
 </header>
 
 <main class="profile">
-  <img class="avatar" src="img/samantha-break.svg" alt="">
+  <div class="avatar"><img src="img/samantha-break-wordmark.svg" alt=""></div>
   <div class="who">
     <div>
-      <h2>Samantha Break</h2>
+      <h2 class="sr-only">Samantha Break</h2>
       <div class="handle">@samanthabreak · estudio de apps</div>
     </div>
     <a class="follow" href="#novedades">Seguir novedades</a>
