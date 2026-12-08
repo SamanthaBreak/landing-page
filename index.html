@@ -19,6 +19,8 @@
     const light = hour === 'amanecer' || hour === 'dia' || hour === 'atardecer';
     document.documentElement.toggleAttribute('data-light', light);
     document.querySelectorAll('img[data-rincon]').forEach(img => { img.src = 'img/rincon/' + hour + '.png'; });
+    const emoji = { amanecer: '🌅', dia: '☀️', atardecer: '🌇', anochecer: '🌆', noche: '🌙' }[hour] || '🌙';
+    document.querySelectorAll('[data-hour-emoji]').forEach(el => { el.textContent = emoji; });
   }
   applyHour();
   document.addEventListener('DOMContentLoaded', applyHour);
@@ -256,7 +258,7 @@
     </div>
     <a class="follow" href="#novedades">Seguir novedades</a>
   </div>
-  <p class="bio">Apps privadas y sin apuro, hechas en Argentina. Lo que guardás vive en tu dispositivo, no en el nuestro. 🌙</p>
+  <p class="bio">Apps privadas y sin apuro, hechas en Argentina. Lo que guardás vive en tu dispositivo, no en el nuestro. <span data-hour-emoji>🌙</span></p>
   <ul class="meta">
     <li>📍 Argentina</li>
     <li>🔒 Sin cuentas ni telemetría</li>
