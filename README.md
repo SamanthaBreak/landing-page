@@ -9,3 +9,5 @@ The landing page for samanthabreak.com: one static HTML file, no build step. Ser
 - `img/` (the rest): each app's icon, copied from its repo (Farola `app/public/icon.svg`, Segmenta `app/src-tauri/icons/icon.svg`, Follow Me `app/assets/icon-foreground.svg` on its `#2e6b4f` background, QiuAR Scan `apps/web/public/icon.svg`).
 
 Preview: open `index.html` in a browser.
+
+Working on it: [`CLAUDE.md`](CLAUDE.md), [`docs/`](docs/README.md). Run `git config core.hooksPath .githooks` once after cloning.
