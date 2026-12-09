@@ -64,10 +64,13 @@
   nav ul { list-style: none; display: flex; gap: 22px; margin: 0 0 0 auto; padding: 0; font-size: 15px; }
   nav ul a { text-decoration: none; opacity: .8; }
   nav ul a:hover { opacity: 1; }
-  .lang, .pill { white-space: nowrap; }
-  .lang { text-decoration: none; font-size: 14px; opacity: .8; margin-left: -10px; }
+  .lang { white-space: nowrap; }
+  /* taps and clicks leave no blue box; the keyboard still gets a clear ring */
+  a, button { -webkit-tap-highlight-color: transparent; }
+  :focus:not(:focus-visible) { outline: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #6b5fc7; outline-offset: 3px; border-radius: 8px; }
+  .lang { text-decoration: none; font-size: 14px; opacity: .8; }
   .lang:hover { opacity: 1; text-decoration: underline; }
-  .pill { padding: 8px 16px; border-radius: 999px; background: #ffffff1c; border: 1px solid #ffffff30; text-decoration: none; font-size: 15px; backdrop-filter: blur(6px); }
 
   .hero-inner { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 48px 24px 0; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
   .hero h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 18px; }
@@ -181,9 +184,9 @@
   .values .dot { width: 40px; height: 40px; border-radius: 50% 45% 55% 48%; margin-bottom: 12px; filter: blur(.3px); }
 
   /* buttons: a soft press and a ripple of light where you click */
-  .btn, .pill, .follow, .tabs a { position: relative; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, color .3s, border-color .3s; }
-  .btn:hover, .pill:hover, .follow:hover { transform: translateY(-2px); box-shadow: 0 8px 22px #0002; }
-  .btn:active, .pill:active, .follow:active { transform: scale(.95); }
+  .btn, .follow, .tabs a { position: relative; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, color .3s, border-color .3s; }
+  .btn:hover, .follow:hover { transform: translateY(-2px); box-shadow: 0 8px 22px #0002; }
+  .btn:active, .follow:active { transform: scale(.95); }
   .ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: .25; transform: scale(0); pointer-events: none; animation: ripple .7s ease-out forwards; }
   @keyframes ripple { to { transform: scale(4); opacity: 0; } }
   /* where the scroll lands: a brief warm glow */
@@ -198,7 +201,6 @@
   [data-light] .wash.c { background: #ffe3a1; opacity: .7; }
   [data-light] .hero h1 em { color: #c27c12; }
   [data-light] .hero p.lead { color: #4f5070; }
-  [data-light] .pill { background: #ffffff80; border-color: #23243a26; }
   [data-light] .btn.ghost { border-color: #23243a40; }
   [data-light] .scene { box-shadow: 0 30px 70px #8a6a7a33; }
   [data-light] .glow { opacity: .35; }
@@ -216,13 +218,10 @@
     .scene { margin: 0 auto; max-width: 360px; }
     nav ul { display: none; }
     nav .lang { margin-left: auto; }
-    nav .lang ~ .pill { margin-left: 0; }
     nav { gap: 16px; padding-inline: 18px; }
     .wordmark { height: 30px; }
     .apps, .values-inner { grid-template-columns: 1fr; }
   }
-  /* very narrow phones: «Seguir novedades» is right below, so the menu drops its pill */
-  @media (max-width: 360px) { nav .pill { display: none; } }
   @media (prefers-reduced-motion: no-preference) {
     .wash { animation: drift 18s ease-in-out infinite alternate; }
     .wash.b { animation-duration: 24s; }
@@ -277,7 +276,6 @@
       <li><a href="#valores">How we work</a></li>
     </ul>
     <a class="lang" href="../" hreflang="es" lang="es">Español</a>
-    <a class="pill" href="#novedades">Follow us</a>
   </nav>
 
   <div class="hero-inner">

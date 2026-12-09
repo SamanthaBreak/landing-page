@@ -344,6 +344,32 @@
         "Given prefers-reduced-motion, when the page loads, then nothing moves by itself.",
         "Given a phone, when the section is shown, then the screenshots keep their proportions and do not stretch."
       ]
+    },
+    {
+      "id": "T-010",
+      "type": "bug",
+      "title": "The menu button is cut on phones, and every tap leaves a blue box",
+      "priority": "P1",
+      "size": "XS",
+      "labels": [
+        "frontend"
+      ],
+      "milestone": "M1 — The studio page",
+      "state": "closed",
+      "refs": [
+        "index.html"
+      ],
+      "sections": {
+        "Steps to reproduce": "Open samanthabreak.com on a phone: the «Seguinos» button at the top right reads «Seguin». Tap any button or link: a blue box flashes over it.",
+        "Expected": "The menu fits on any phone, and a tap only shows the page’s own press animation.",
+        "Actual": "The pill overflows the screen; the browser’s tap highlight (and the focus outline after a click) shows as a blue box.",
+        "Fix (2026-12-09)": "The menu pill is gone, at the maintainer’s request: «Seguir novedades» is right below the hero. -webkit-tap-highlight-color is transparent, and outlines only show for keyboard focus (:focus-visible), with a lilac ring."
+      },
+      "acceptance": [
+        "Given a 320 px wide phone, when the page opens, then nothing in the menu is cut.",
+        "Given a tap or a click on any button or link, when it is pressed, then no blue box appears.",
+        "Given a keyboard user, when tabbing, then the focused element shows a visible ring."
+      ]
     }
   ]
 }
