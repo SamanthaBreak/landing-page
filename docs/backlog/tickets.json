@@ -299,15 +299,16 @@
         "content",
         "frontend"
       ],
-      "milestone": "M2 — Real content",
-      "state": "open",
+      "milestone": "M1 — The studio page",
+      "state": "closed",
       "refs": [
         "index.html"
       ],
       "sections": {
         "Story": "As a visitor who does not read Spanish, I want the studio page in English, so that I understand what the apps are.",
         "Context": "The user asked for it on 2026-12-09, «if it is set up that way». The page is one static file in Rioplatense Spanish; the apps keep their CHANGELOGs in English.",
-        "Design/technical notes": "A second static page (/en/) linked both ways with hreflang, and a language switch in the menu; the language is chosen by the visitor, never guessed from tracking. The hour-based palette and scenes are shared."
+        "Design/technical notes": "A second static page (/en/) linked both ways with hreflang, and a language switch in the menu; the language is chosen by the visitor, never guessed from tracking. The hour-based palette and scenes are shared.",
+        "Decision (2026-12-09)": "en/index.html is generated from index.html and i18n/en.json by scripts/build-en.mjs and committed (ADR-0006). The updates feed has one pinned post today; when T-003 brings real posts, each needs its English pair."
       },
       "acceptance": [
         "Given the Spanish page, when the visitor picks English, then the same content opens in English and the choice is reachable back.",

@@ -11,4 +11,5 @@ What changed for the person visiting samanthabreak.com, by milestone, in plain w
 - Each app says «En construcción», and the feed says what is being built instead of showing made-up posts. (2026-12-08)
 - The pixel-art scene and the icons keep their proportions on phones. (2026-12-08)
 - «Las apps, por dentro»: a tab per app with its real screens passing slowly, in a phone or a laptop; each pinned app links to it. (2026-12-09)
+- The page in English at samanthabreak.com/en/, with a link in the menu to switch language. (2026-12-09)
 - Motion stops for anyone who asks their system for less of it.
