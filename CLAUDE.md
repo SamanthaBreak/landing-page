@@ -4,10 +4,10 @@ samanthabreak.com: the page of the Samantha Break studio, which makes Farola, Se
 
 ## The site
 
-- One static `index.html` (inline CSS and JS), images in `img/`, served by GitHub Pages from `main` with `CNAME` and `.nojekyll`. No build, no `package.json`, nothing loaded from other servers (ADR-0003).
+- A static page (inline CSS and JS), images in `img/`, served by GitHub Pages from `main` with `CNAME` and `.nojekyll`. No build, no `package.json`, nothing loaded from other servers (ADR-0003).
 - It follows the visitor's hour with Farola's five moments; preview with `?hora=dia` and the rest (ADR-0004).
 - Brand: the name in Great Vibes outlines inline in the menu; the white poncho as the small icon, for now (ADR-0005, T-006).
-- English: `en/index.html` is generated from `index.html` and `i18n/en.json` by `node scripts/build-en.mjs`; never edit it by hand. A change to Spanish copy needs its pair in `i18n/en.json` (ADR-0006).
+- Languages: the site opens in English. The source is the Spanish page, `es/index.html` (served at /es/); `node scripts/build-en.mjs` writes the English root `index.html` from it and `i18n/en.json`. Never edit the root `index.html` by hand; a change to Spanish copy needs its pair in `i18n/en.json` (ADR-0007). `en/index.html` only redirects old links.
 - All motion lives inside `@media (prefers-reduced-motion: no-preference)`; the SVG waves are paused with `pauseAnimations()`.
 
 ## Conventions
@@ -21,7 +21,7 @@ samanthabreak.com: the page of the Samantha Break studio, which makes Farola, Se
 ## Commands
 
 ```sh
-node scripts/build-en.mjs                   # regenerate en/index.html after changing index.html
+node scripts/build-en.mjs                   # regenerate the English index.html after changing es/index.html
 node scripts/check-site.mjs                 # both pages hold together and English is up to date (also pre-commit and CI)
 node scripts/adr-check.mjs lint             # ADRs well formed (strict: docs/adr/.strict)
 node scripts/create-tickets.mjs --view      # regenerate docs/backlog/README.md

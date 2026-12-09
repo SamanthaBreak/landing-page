@@ -426,6 +426,35 @@
         "Given the English page, when Farola or QiuAR Scan is picked, then its screens are in English.",
         "Given the English page, when Segmenta or Follow Me is picked, then the page says those apps speak only Spanish for now."
       ]
+    },
+    {
+      "id": "T-013",
+      "type": "story",
+      "title": "Open samanthabreak.com in English, with Spanish at /es/",
+      "priority": "P1",
+      "size": "S",
+      "labels": [
+        "content",
+        "frontend"
+      ],
+      "milestone": "M1 — The studio page",
+      "state": "closed",
+      "refs": [
+        "es/index.html",
+        "index.html",
+        "i18n/en.json",
+        "docs/adr/0007-english-by-default-spanish-at-es.md"
+      ],
+      "sections": {
+        "Story": "As a visitor from anywhere, I want the studio page in English by default, so that I understand it at first sight; Spanish speakers switch with one tap.",
+        "Context": "Asked by the maintainer on 2026-12-09, the day the English page (T-008) went live at /en/.",
+        "Design/technical notes": "es/index.html becomes the source; scripts/build-en.mjs writes the English root index.html. hreflang names both, x-default is the root. en/index.html redirects old links. No language guessing (ADR-0007, superseding ADR-0006)."
+      },
+      "acceptance": [
+        "Given samanthabreak.com, when it opens, then it is in English.",
+        "Given the English page, when «Español» is tapped, then /es/ opens in Spanish, and «English» brings the visitor back.",
+        "Given an old link to /en/, when it opens, then it lands on the English root."
+      ]
     }
   ]
 }

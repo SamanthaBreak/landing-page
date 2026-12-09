@@ -1,6 +1,6 @@
 # ADR-0006: The English page is built from the Spanish one
 
-- **Status:** Accepted
+- **Status:** Superseded by ADR-0007
 - **Date:** 2026-12-09
 - **Applies to:** `en/**`, `i18n/**`, `scripts/build-en.mjs`
 - **Enforced by:** ci

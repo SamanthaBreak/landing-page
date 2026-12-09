@@ -4,14 +4,14 @@
 // ADR-0003: one static page, no build, nothing loaded from other servers (no telemetry, no fonts or
 //           scripts from a CDN); every local file the page references exists; every image has alt text.
 // ADR-0004: the five hours exist as scenes and the page names all of them.
-// ADR-0006: en/index.html is built from index.html and i18n/en.json, and is up to date.
+// ADR-0007: index.html (English) is built from es/index.html and i18n/en.json, and is up to date.
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { englishPage } from './build-en.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const pages = ['index.html', 'en/index.html'];
+const pages = ['index.html', 'es/index.html'];
 const HOURS = ['amanecer', 'dia', 'atardecer', 'anochecer', 'noche'];
 const errors = [];
 
@@ -54,11 +54,11 @@ for (const page of pages) {
   }
 }
 
-// ADR-0006: the English page follows the Spanish one.
+// ADR-0007: the English page follows the Spanish one.
 {
   const { out, errors: enErrors } = englishPage();
   errors.push(...enErrors);
-  if (!enErrors.length && readFileSync(join(root, 'en/index.html'), 'utf8') !== out) errors.push('en/index.html is out of date: run node scripts/build-en.mjs');
+  if (!enErrors.length && readFileSync(join(root, 'index.html'), 'utf8') !== out) errors.push('index.html is out of date: run node scripts/build-en.mjs');
 }
 
 if (errors.length) {
