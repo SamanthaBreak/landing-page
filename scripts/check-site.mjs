@@ -29,9 +29,14 @@ for (const page of pages) {
   // ADR-0003: every local file referenced exists.
   for (const m of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
     const ref = m[1];
-    if (/^(#|[a-z]+:|\/\/)/i.test(ref)) continue;
+    if (/^(#|[a-z]+:|\/\/)/i.test(ref) || ref.includes('${')) continue; // anchors, other sites, JS templates
     const path = join(root, dirname(page), ref.split(/[?#]/)[0]);
     if (!existsSync(path)) errors.push(`${page}: ${ref} does not exist`);
+  }
+
+  // Images named in scripts (the app screenshots) exist too.
+  for (const m of html.matchAll(/["'](img\/[^"'\s]+\.(?:webp|png|svg|jpe?g))["']/g)) {
+    if (!existsSync(join(root, dirname(page), m[1]))) errors.push(`${page}: ${m[1]} does not exist`);
   }
 
   // Every image says what it shows (alt="" marks a decorative one).
