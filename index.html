@@ -109,6 +109,51 @@
   .building-note { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
   .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #23243a0d; color: var(--ink); position: relative; }
 
+
+  /* T-009 sketch: «Las apps, por dentro», a showcase with one tab per app */
+  .inside { position: relative; margin-top: 8px; border-radius: 28px; background: var(--card); border: 1px solid var(--line); padding: 22px; overflow: hidden; }
+  .inside::before { content: ""; position: absolute; inset: auto -10% -40% 30%; height: 90%; border-radius: 50%; filter: blur(60px); opacity: .5; background: var(--tint); transition: background .8s; }
+  .inside-tabs { display: flex; gap: 8px; flex-wrap: wrap; position: relative; }
+  .inside-tabs button { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: #ffffff80; color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 600; padding: 6px 14px 6px 6px; border-radius: 999px; cursor: pointer; transition: background .25s, box-shadow .25s; }
+  .inside-tabs button img { width: 28px; height: 28px; border-radius: 9px; }
+  .inside-tabs button[aria-selected="true"] { background: #fff; box-shadow: 0 6px 18px -8px #23243a55; border-color: transparent; }
+  .inside-tabs button:focus-visible, .inside-steps button:focus-visible { outline: 2px solid #6b5fc7; outline-offset: 2px; }
+  .inside-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; align-items: center; margin-top: 22px; min-height: 560px; }
+  .inside-stage[data-kind="desk"] { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); }
+  .inside-text h3 { margin: 0; font-size: 28px; letter-spacing: -.01em; }
+  .inside-text > p { color: var(--muted); font-size: 16px; line-height: 1.5; margin: 6px 0 18px; }
+  .inside-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .inside-steps button { width: 100%; text-align: left; border: 0; background: none; font: inherit; color: var(--muted); padding: 10px 14px; border-radius: 14px; cursor: pointer; display: grid; gap: 2px; position: relative; overflow: hidden; }
+  .inside-steps button strong { color: var(--ink); font-size: 15.5px; }
+  .inside-steps button span { font-size: 14px; line-height: 1.45; }
+  .inside-steps button[aria-current="true"] { background: #ffffffb3; box-shadow: 0 4px 14px -8px #23243a40; }
+  .inside-steps button[aria-current="true"]::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: var(--p, 0%); background: var(--tint); filter: saturate(1.5) brightness(.85); }
+  .device { justify-self: center; position: relative; background: #23243a; box-shadow: 0 30px 60px -28px #23243a99; }
+  .device.phone { width: min(300px, 100%); aspect-ratio: 390 / 760; border-radius: 38px; padding: 9px; }
+  .device.phone::before { content: ""; position: absolute; top: 16px; left: 50%; translate: -50% 0; width: 70px; height: 7px; border-radius: 99px; background: #0005; z-index: 2; }
+  .device.desk { width: 100%; aspect-ratio: 16 / 10; border-radius: 16px; padding: 10px 10px 10px; }
+  .device.desk::after { content: ""; position: absolute; left: -4%; right: -4%; bottom: -14px; height: 14px; border-radius: 0 0 14px 14px; background: linear-gradient(#cfcad8, #b7b1c4); }
+  .screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 30px; background: #fff; }
+  .device.desk .screen { border-radius: 8px; }
+  .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .7s ease, transform .7s ease; transform: scale(1.02); }
+  .screen img.on { opacity: 1; transform: none; }
+  .inside-foot { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; font-size: 13.5px; color: var(--muted); }
+  .inside-foot button { border: 1px solid var(--line); background: #ffffff80; font: inherit; color: var(--ink); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+  [data-light] .inside, .inside { color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .screen img, .inside::before { transition: none; } }
+  @media (max-width: 760px) {
+    .inside { padding: 16px; border-radius: 22px; }
+    .inside-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 4px; }
+    .inside-tabs button { flex: none; }
+    .inside-stage, .inside-stage[data-kind="desk"] { grid-template-columns: 1fr; min-height: 0; gap: 18px; }
+    .inside-stage .device { order: -1; }
+    .device.phone { width: min(250px, 78%); }
+    .inside-text h3 { font-size: 23px; }
+  }
+
+  .peek { font-size: 13px; font-weight: 600; color: var(--ink); opacity: .7; text-decoration: none; margin-left: 6px; position: relative; }
+  .peek:hover { opacity: 1; text-decoration: underline; }
+
   /* feed of updates: posts without likes or counters */
   .feed { display: grid; gap: 14px; margin-bottom: 40px; }
   .post { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; display: grid; grid-template-columns: 44px 1fr; gap: 14px; }
@@ -275,21 +320,31 @@
   <div class="apps">
     <article class="app" style="--tint:#8fa4e0;--ico-bg:#1b2140">
       <div class="ico"><img src="img/farola.svg" alt=""></div>
-      <div><h3>Farola</h3><p>Un diario privado que vive en tu teléfono, cifrado y sin cuentas.</p><span class="badge building">En construcción</span></div>
+      <div><h3>Farola</h3><p>Un diario privado que vive en tu teléfono, cifrado y sin cuentas.</p><span class="badge building">En construcción</span> <a class="peek" href="#por-dentro">Ver por dentro →</a></div>
     </article>
     <article class="app" style="--tint:#f2c46d">
       <div class="ico"><img src="img/segmenta.svg" alt=""></div>
-      <div><h3>Segmenta</h3><p>Rutinas por bloques, cada paso con su tiempo exacto y un reloj que flota.</p><span class="badge building">En construcción</span></div>
+      <div><h3>Segmenta</h3><p>Rutinas por bloques, cada paso con su tiempo exacto y un reloj que flota.</p><span class="badge building">En construcción</span> <a class="peek" href="#por-dentro">Ver por dentro →</a></div>
     </article>
     <article class="app" style="--tint:#a8d8c0;--ico-bg:#2e6b4f">
       <div class="ico"><img src="img/follow-me.svg" alt=""></div>
-      <div><h3>Follow Me</h3><p>Las rutinas que te pasa tu coach, con cada ejercicio explicado y una guía mientras entrenás.</p><span class="badge building">En construcción</span></div>
+      <div><h3>Follow Me</h3><p>Las rutinas que te pasa tu coach, con cada ejercicio explicado y una guía mientras entrenás.</p><span class="badge building">En construcción</span> <a class="peek" href="#por-dentro">Ver por dentro →</a></div>
     </article>
     <article class="app" style="--tint:#f0a8b8">
       <div class="ico"><img src="img/qiuar.svg" alt=""></div>
-      <div><h3>QiuAR Scan</h3><p>Códigos QR para siempre: aunque termine tu plan, siguen funcionando.</p><span class="badge building">En construcción</span></div>
+      <div><h3>QiuAR Scan</h3><p>Códigos QR para siempre: aunque termine tu plan, siguen funcionando.</p><span class="badge building">En construcción</span> <a class="peek" href="#por-dentro">Ver por dentro →</a></div>
     </article>
   </div>
+
+  <div class="section-title" id="por-dentro">📱 Las apps, por dentro</div>
+  <section class="inside" aria-label="Capturas de las apps" style="--tint:#8fa4e0">
+    <div class="inside-tabs" role="tablist" aria-label="Elegí una app"><button type="button" role="tab" id="tab-farola" aria-controls="inside-stage" data-app="farola"><img src="img/farola.svg" alt="" style="background:#1b2140">Farola</button><button type="button" role="tab" id="tab-segmenta" aria-controls="inside-stage" data-app="segmenta"><img src="img/segmenta.svg" alt="" style="background:#fff">Segmenta</button><button type="button" role="tab" id="tab-follow-me" aria-controls="inside-stage" data-app="follow-me"><img src="img/follow-me.svg" alt="" style="background:#2e6b4f">Follow Me</button><button type="button" role="tab" id="tab-qiuar" aria-controls="inside-stage" data-app="qiuar"><img src="img/qiuar.svg" alt="" style="background:#fff">QiuAR Scan</button></div>
+    <div class="inside-stage" id="inside-stage" role="tabpanel">
+      <div class="inside-text"><h3></h3><p></p><ol class="inside-steps"></ol></div>
+      <div class="device"><div class="screen"></div></div>
+    </div>
+    <div class="inside-foot"><span>Capturas reales, con datos de ejemplo. Todo sigue en construcción.</span><button type="button" class="inside-pause" aria-pressed="false">Pausar</button></div>
+  </section>
 
   <div class="section-title" id="novedades">🗞️ Novedades</div>
   <div class="feed">
@@ -351,6 +406,59 @@
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches)
     document.querySelectorAll('svg').forEach(svg => svg.pauseAnimations());
+</script>
+
+<script>
+// T-009 sketch: «Las apps, por dentro». One tab per app; its screens pass slowly, step by step.
+(() => {
+  const APPS = [{"id": "farola", "name": "Farola", "icon": "img/farola.svg", "icoBg": "#1b2140", "tint": "#8fa4e0", "kind": "phone", "lead": "Un diario privado que vive en tu teléfono, cifrado y sin cuentas.", "shots": [{"src": "img/capturas/farola-1.webp", "t": "El rincón", "d": "Tu ventana cambia con la hora de afuera, con quien mira y su mascota."}, {"src": "img/capturas/farola-2.webp", "t": "A tu manera", "d": "Elegís si el diario se ve cálido, con el rincón, o sobrio, como una hoja limpia."}]}, {"id": "segmenta", "name": "Segmenta", "icon": "img/segmenta.svg", "icoBg": "#fff", "tint": "#f2c46d", "kind": "desk", "lead": "Rutinas por bloques, cada paso con su tiempo exacto y un reloj que flota.", "shots": [{"src": "img/capturas/segmenta-1.webp", "t": "Plantillas", "d": "Empezás de cero o desde una plantilla: cocina, entrenamiento, HIIT."}, {"src": "img/capturas/segmenta-2.webp", "t": "Cada paso, su tiempo", "d": "Bloques y tareas que suman justo la duración que buscás."}, {"src": "img/capturas/segmenta-3.webp", "t": "En curso", "d": "Lo planeado contra lo real, tarea por tarea, mientras avanzás."}]}, {"id": "follow-me", "name": "Follow Me", "icon": "img/follow-me.svg", "icoBg": "#2e6b4f", "tint": "#a8d8c0", "kind": "phone", "lead": "Las rutinas que te pasa tu coach, con cada ejercicio explicado y una guía mientras entrenás.", "shots": [{"src": "img/capturas/follow-me-1.webp", "t": "Tu entrenamiento", "d": "Movilidad, gimnasio y running, todo guardado en tu teléfono."}, {"src": "img/capturas/follow-me-2.webp", "t": "La lista del profe", "d": "Pegás la lista y queda ordenada, con un dibujo y un video por ejercicio."}]}, {"id": "qiuar", "name": "QiuAR Scan", "icon": "img/qiuar.svg", "icoBg": "#fff", "tint": "#f0a8b8", "kind": "phone", "lead": "Códigos QR para siempre: aunque termine tu plan, siguen funcionando.", "shots": [{"src": "img/capturas/qiuar-1.webp", "t": "Tus QR", "d": "Todos en un lugar, con lo que usaste de tu plan a la vista."}, {"src": "img/capturas/qiuar-2.webp", "t": "Crear y compartir", "d": "Un QR en segundos, listo para compartir en PNG o SVG."}]}];
+  const box = document.querySelector('.inside'), stage = box.querySelector('.inside-stage');
+  const tabs = [...box.querySelectorAll('[role=tab]')], h3 = stage.querySelector('h3'), lead = stage.querySelector('.inside-text p');
+  const steps = stage.querySelector('.inside-steps'), device = stage.querySelector('.device'), screen = stage.querySelector('.screen');
+  const pauseBtn = box.querySelector('.inside-pause');
+  const moving = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  const STEP = 5000; let app, i = 0, t0 = performance.now(), hold = false, userPaused = !moving;
+  pauseBtn.hidden = !moving;
+  function pick(id, focus) {
+    app = APPS.find(a => a.id === id); i = 0;
+    tabs.forEach(t => { const on = t.dataset.app === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    stage.setAttribute('aria-labelledby', 'tab-' + id); stage.dataset.kind = app.kind;
+    box.style.setProperty('--tint', app.tint);
+    h3.textContent = app.name; lead.textContent = app.lead;
+    device.className = 'device ' + app.kind;
+    screen.innerHTML = app.shots.map(s => `<img src="${s.src}" alt="${app.name}: ${s.t}. ${s.d}">`).join('');
+    steps.innerHTML = app.shots.map((s, k) => `<li><button type="button" data-k="${k}"><strong>${s.t}</strong><span>${s.d}</span></button></li>`).join('');
+    steps.querySelectorAll('button').forEach(b => b.addEventListener('click', () => show(+b.dataset.k)));
+    show(0);
+  }
+  function show(k) {
+    i = (k + app.shots.length) % app.shots.length; t0 = performance.now();
+    screen.querySelectorAll('img').forEach((im, n) => im.classList.toggle('on', n === i));
+    steps.querySelectorAll('button').forEach((b, n) => { b.setAttribute('aria-current', n === i); b.style.setProperty('--p', '0%'); });
+  }
+  tabs.forEach((t, k) => {
+    t.addEventListener('click', () => pick(t.dataset.app));
+    t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(k + d + tabs.length) % tabs.length].dataset.app, true); } });
+  });
+  document.querySelectorAll('.app').forEach((card, k) => card.querySelector('.peek')?.addEventListener('click', () => pick(APPS[k].id)));
+  box.addEventListener('pointerenter', () => hold = true); box.addEventListener('pointerleave', () => hold = false);
+  box.addEventListener('focusin', () => hold = true); box.addEventListener('focusout', () => hold = false);
+  box.addEventListener('touchstart', () => hold = true, { passive: true });
+  pauseBtn.addEventListener('click', () => { userPaused = !userPaused; pauseBtn.textContent = userPaused ? 'Seguir' : 'Pausar'; pauseBtn.setAttribute('aria-pressed', userPaused); });
+  let last = performance.now();
+  (function tick(now) {
+    if (hold || userPaused || document.hidden) t0 += now - last;
+    last = now;
+    const p = Math.min(1, (now - t0) / STEP);
+    const cur = steps.querySelector('[aria-current=true]'); if (cur) cur.style.setProperty('--p', (p * 100) + '%');
+    if (p >= 1) {
+      // the last screen of an app hands over to the next app
+      if (i === app.shots.length - 1) pick(APPS[(APPS.indexOf(app) + 1) % APPS.length].id); else show(i + 1);
+    }
+    requestAnimationFrame(tick);
+  })(last);
+  pick('farola');
+})();
 </script>
 </body>
 </html>

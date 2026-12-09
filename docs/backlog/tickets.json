@@ -325,8 +325,8 @@
         "frontend",
         "content"
       ],
-      "milestone": "M2 — Real content",
-      "state": "open",
+      "milestone": "M1 — The studio page",
+      "state": "closed",
       "refs": [
         "index.html (pinned apps)",
         "<app> store screenshots"
@@ -335,12 +335,13 @@
         "Story": "As a visitor, I want to see what each app looks like, so that I want to try it.",
         "Context": "The user asked on 2026-12-09 for the most commercial screenshots of each app, passing as a carousel, while the apps have no pages of their own (T-004).",
         "Design/technical notes": "Plain HTML/CSS (scroll-snap) with gentle autoplay that stops on hover, focus or touch and is off under prefers-reduced-motion; dots and arrows usable by keyboard; images sized and lazy-loaded; real screenshots only, chosen with the user.",
-        "Out of scope": "Any third-party carousel library or tracking."
+        "Out of scope": "Any third-party carousel library or tracking.",
+        "Decision (2026-12-09)": "The user preferred a bigger section over a carousel inside each card: «Las apps, por dentro», one tab per app, its screens passing next to a line each, in a phone or (Segmenta) a laptop. Screenshots are real, from each app’s web build with sample data; better ones from real phones can replace them later."
       },
       "acceptance": [
-        "Given an app with screenshots, when its card is shown, then its screenshots pass one by one and can be moved by hand.",
+        "Given the section, when an app’s tab is chosen, then its screenshots pass one by one and each can be chosen by hand.",
         "Given prefers-reduced-motion, when the page loads, then nothing moves by itself.",
-        "Given a phone, when the carousel is shown, then the images keep their proportions and do not stretch."
+        "Given a phone, when the section is shown, then the screenshots keep their proportions and do not stretch."
       ]
     }
   ]
