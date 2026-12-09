@@ -23,6 +23,10 @@
     document.querySelectorAll('img[data-rincon]').forEach(img => { img.src = 'img/rincon/' + hour + '.png'; });
     const emoji = { amanecer: '🌅', dia: '☀️', atardecer: '🌇', anochecer: '🌆', noche: '🌙' }[hour] || '🌙';
     document.querySelectorAll('[data-hour-emoji]').forEach(el => { el.textContent = emoji; });
+    // Christmas from 1 December to 6 January (Reyes); ?navidad=1 or 0 previews it.
+    const now = new Date(), force = new URLSearchParams(location.search).get('navidad');
+    const xmas = force ? force === '1' : (now.getMonth() === 11) || (now.getMonth() === 0 && now.getDate() <= 6);
+    document.documentElement.toggleAttribute('data-xmas', xmas);
   }
   applyHour();
   document.addEventListener('DOMContentLoaded', applyHour);
@@ -81,7 +85,8 @@
   .btn.primary { background: var(--lamp); color: #2a2208; }
   .btn.ghost { border: 1px solid #ffffff40; }
   .scene-wrap { position: relative; }
-  .scene { width: 100%; height: auto; aspect-ratio: 520 / 536; max-width: 480px; margin-left: auto; image-rendering: pixelated; border-radius: 28px; box-shadow: 0 30px 80px #0008; }
+  .scene-box { position: relative; max-width: 480px; margin-left: auto; }
+  .scene { display: block; width: 100%; height: auto; aspect-ratio: 520 / 536; image-rendering: pixelated; border-radius: 28px; box-shadow: 0 30px 80px #0008; }
   .glow { position: absolute; inset: 10% 5%; background: var(--lamp); filter: blur(90px); opacity: .18; border-radius: 50%; z-index: -1; }
 
   /* the organic, painted edge between night and paper */
@@ -202,6 +207,9 @@
   [data-light] .hero h1 em { color: #c27c12; }
   [data-light] .hero p.lead { color: #4f5070; }
   [data-light] .btn.ghost { border-color: #23243a40; }
+  /* Christmas (1 December to 6 January): lights, a little tree and the cat's hat over the nook */
+  .xmas { display: none; position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; border-radius: 28px; pointer-events: none; }
+  [data-xmas] .xmas:not(.b) { display: block; }
   [data-light] .scene { box-shadow: 0 30px 70px #8a6a7a33; }
   [data-light] .glow { opacity: .35; }
   [data-light] footer { background: #e3dcf1; color: #4f5070; }
@@ -215,7 +223,7 @@
     .hero-inner { grid-template-columns: 1fr; text-align: center; }
     .hero p.lead { margin-inline: auto; }
     .cta { justify-content: center; }
-    .scene { margin: 0 auto; max-width: 360px; }
+    .scene-box { margin: 0 auto; max-width: 360px; }
     nav ul { display: none; }
     nav .lang { margin-left: auto; }
     nav { gap: 16px; padding-inline: 18px; }
@@ -235,6 +243,8 @@
     @keyframes glow { to { opacity: .3; } }
     .tw { animation: twinkle 3.5s ease-in-out infinite; }
     @keyframes twinkle { 50% { opacity: .15; transform: scale(.6); } }
+    [data-xmas] .xmas.b { display: block; animation: lights 1.6s steps(1) infinite; opacity: 0; }
+    @keyframes lights { 50% { opacity: 1; } }
     .scene-wrap .glow { animation: lamp 5s ease-in-out infinite alternate; }
     @keyframes lamp { to { opacity: .3; transform: scale(1.06); } }
     .app::before { animation: float 12s ease-in-out infinite alternate; }
@@ -289,8 +299,12 @@
     </div>
     <div class="scene-wrap">
       <div class="glow"></div>
-      <img class="scene" data-rincon src="img/rincon/noche.png" width="520" height="536"
-           alt="Pixel art: una persona y su gato miran el mar desde una ventana.">
+      <div class="scene-box">
+        <img class="scene" data-rincon src="img/rincon/noche.png" width="520" height="536"
+             alt="Pixel art: una persona y su gato miran el mar desde una ventana.">
+        <img class="xmas" src="img/rincon/navidad-a.png" width="520" height="536" alt="">
+        <img class="xmas b" src="img/rincon/navidad-b.png" width="520" height="536" alt="">
+      </div>
     </div>
   </div>
 
