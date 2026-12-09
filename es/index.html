@@ -151,6 +151,12 @@
   .device.desk .screen { border-radius: 8px; }
   .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .7s ease, transform .7s ease; transform: scale(1.02); }
   .screen img.on { opacity: 1; transform: none; }
+  /* while a screen loads: no alt text flashing, a soft placeholder instead */
+  .screen img { color: transparent; }
+  .screen::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .3s; background: linear-gradient(100deg, #0000 30%, #ffffffaa 50%, #0000 70%) 0 0 / 220% 100%, #ece8f3; }
+  .screen.loading::after { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) { .screen.loading::after { animation: shimmer 1.3s linear infinite; } }
+  @keyframes shimmer { from { background-position: 120% 0, 0 0; } to { background-position: -120% 0, 0 0; } }
   .inside-foot { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; font-size: 13.5px; color: var(--muted); }
   .inside-foot button { border: 1px solid var(--line); background: #ffffff80; font: inherit; color: var(--ink); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
   [data-light] .inside, .inside { color: var(--ink); }
@@ -441,7 +447,7 @@
   const steps = stage.querySelector('.inside-steps'), device = stage.querySelector('.device'), screen = stage.querySelector('.screen');
   const pauseBtn = box.querySelector('.inside-pause');
   const moving = matchMedia('(prefers-reduced-motion: no-preference)').matches;
-  const STEP = 5000; let app, i = 0, t0 = performance.now(), hold = false, userPaused = !moving;
+  const STEP = 5000; let app, i = 0, t0 = performance.now(), hold = false, loading = false, userPaused = !moving;
   pauseBtn.hidden = !moving;
   function pick(id, focus) {
     app = APPS.find(a => a.id === id); i = 0;
@@ -457,9 +463,25 @@
   }
   function show(k) {
     i = (k + app.shots.length) % app.shots.length; t0 = performance.now();
-    screen.querySelectorAll('img').forEach((im, n) => im.classList.toggle('on', n === i));
     steps.querySelectorAll('button').forEach((b, n) => { b.setAttribute('aria-current', n === i); b.style.setProperty('--p', '0%'); });
+    // Wait until the screen is decoded: meanwhile the old one stays, or a soft placeholder shows.
+    const imgs = [...screen.querySelectorAll('img')], im = imgs[i], want = i, of = app;
+    const reveal = () => {
+      if (of !== app || want !== i) return; // the visitor moved on meanwhile
+      loading = false; screen.classList.remove('loading'); t0 = performance.now();
+      imgs.forEach((x, n) => x.classList.toggle('on', n === i));
+    };
+    if (im.complete && im.naturalWidth) return reveal();
+    loading = true;
+    if (!imgs.some(x => x.classList.contains('on'))) screen.classList.add('loading');
+    im.decode().then(reveal, reveal);
   }
+  // Fetch every screen once the section is near, so switching apps finds them ready.
+  new IntersectionObserver((entries, io) => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    io.disconnect();
+    APPS.forEach(a => a.shots.forEach(s => { const im = new Image(); im.src = s.src; }));
+  }, { rootMargin: '800px' }).observe(box);
   tabs.forEach((t, k) => {
     t.addEventListener('click', () => pick(t.dataset.app));
     t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(k + d + tabs.length) % tabs.length].dataset.app, true); } });
@@ -471,7 +493,7 @@
   pauseBtn.addEventListener('click', () => { userPaused = !userPaused; pauseBtn.textContent = userPaused ? 'Seguir' : 'Pausar'; pauseBtn.setAttribute('aria-pressed', userPaused); });
   let last = performance.now();
   (function tick(now) {
-    if (hold || userPaused || document.hidden) t0 += now - last;
+    if (hold || loading || userPaused || document.hidden) t0 += now - last;
     last = now;
     const p = Math.min(1, (now - t0) / STEP);
     const cur = steps.querySelector('[aria-current=true]'); if (cur) cur.style.setProperty('--p', (p * 100) + '%');
