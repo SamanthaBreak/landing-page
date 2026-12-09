@@ -370,6 +370,34 @@
         "Given a tap or a click on any button or link, when it is pressed, then no blue box appears.",
         "Given a keyboard user, when tabbing, then the focused element shows a visible ring."
       ]
+    },
+    {
+      "id": "T-011",
+      "type": "story",
+      "title": "Dress the nook for Christmas, from 1 December to 6 January",
+      "priority": "P2",
+      "size": "S",
+      "labels": [
+        "frontend",
+        "brand"
+      ],
+      "milestone": "M1 — The studio page",
+      "state": "closed",
+      "refs": [
+        "img/rincon/navidad-a.png",
+        "img/rincon/navidad-b.png",
+        "index.html (hero)"
+      ],
+      "sections": {
+        "Story": "As a visitor in the holidays, I want the window corner dressed for Christmas, so that the page feels alive and warm.",
+        "Context": "Asked by the maintainer on 2026-12-09. December is summer in Argentina, so there is no snow.",
+        "Design/technical notes": "Two transparent 520×536 overlays drawn on Farola’s 130×134 grid and scaled 4×: a garland of coloured lights under the curtain rod, a little tree with a star on the sill, and a red hat on the cat. The second frame swaps which lights are on; it blinks only without reduced motion. Shown from 1 December to 6 January by the visitor’s local date; ?navidad=1 or 0 previews it. Works over all five hours."
+      },
+      "acceptance": [
+        "Given a date from 1 December to 6 January, when the page opens, then the nook has the lights, the tree and the cat’s hat at every hour.",
+        "Given any other date, when the page opens, then the nook is as usual.",
+        "Given prefers-reduced-motion, when the page opens, then the lights do not blink."
+      ]
     }
   ]
 }
