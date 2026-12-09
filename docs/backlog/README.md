@@ -14,6 +14,7 @@ View generated from `tickets.json` with `node scripts/create-tickets.mjs --view`
 | T-011 | Story | Dress the nook for Christmas, from 1 December to 6 January | P2 | S |  | done |
 | T-012 | Bug | Phone screenshots touch the top edge, and the English page shows them in Spanish | P2 | S |  | done |
 | T-013 | Story | Open samanthabreak.com in English, with Spanish at /es/ | P1 | S |  | done |
+| T-014 | Bug | Switching apps in the showcase flashes the screenshot’s alt text | P2 | XS |  | done |
 
 ## M0 — Base
 

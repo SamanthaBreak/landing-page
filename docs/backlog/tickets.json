@@ -455,6 +455,32 @@
         "Given the English page, when «Español» is tapped, then /es/ opens in Spanish, and «English» brings the visitor back.",
         "Given an old link to /en/, when it opens, then it lands on the English root."
       ]
+    },
+    {
+      "id": "T-014",
+      "type": "bug",
+      "title": "Switching apps in the showcase flashes the screenshot’s alt text",
+      "priority": "P2",
+      "size": "XS",
+      "labels": [
+        "frontend"
+      ],
+      "milestone": "M1 — The studio page",
+      "state": "closed",
+      "refs": [
+        "es/index.html («Las apps, por dentro»)"
+      ],
+      "sections": {
+        "Steps to reproduce": "In «Las apps, por dentro», switch to another app (or let it pass by itself) before its screenshots are cached.",
+        "Expected": "The next screen appears, or a quiet placeholder while it loads.",
+        "Actual": "The device shows the image’s alt text for a moment.",
+        "Fix (2026-12-09)": "Screens are revealed only once decoded; meanwhile the device shows a soft shimmer (still under reduced motion), alt text is drawn transparent, and the autoplay timer waits. All screenshots are fetched once the section is within 800 px of the viewport, so switching usually finds them ready."
+      },
+      "acceptance": [
+        "Given a slow connection, when another app is picked, then no text flashes on the device and a soft placeholder shows until the screen is ready.",
+        "Given the section has been reached, when apps are switched, then their screens appear at once.",
+        "Given prefers-reduced-motion, when a screen loads, then the placeholder does not move."
+      ]
     }
   ]
 }
