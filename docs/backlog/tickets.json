@@ -1,0 +1,346 @@
+{
+  "labels": [
+    {
+      "name": "frontend",
+      "color": "1d76db",
+      "description": "The page: index.html, its styles and scripts"
+    },
+    {
+      "name": "content",
+      "color": "fbca04",
+      "description": "Copy, updates and what each app says about itself"
+    },
+    {
+      "name": "brand",
+      "color": "d4c5f9",
+      "description": "Studio identity: name, icon, wordmark, colours"
+    },
+    {
+      "name": "infra",
+      "color": "c5def5",
+      "description": "Hosting, domain, CI, hooks and tooling"
+    },
+    {
+      "name": "docs",
+      "color": "0075ca",
+      "description": "Documentation, ADRs and process"
+    },
+    {
+      "name": "privacy",
+      "color": "e99695",
+      "description": "What the page asks of, or sends about, the visitor"
+    },
+    {
+      "name": "audit",
+      "color": "ededed",
+      "description": "Came from an audit report"
+    }
+  ],
+  "milestones": [
+    {
+      "title": "M0 — Base",
+      "description": "The repo meets the shared standard: backlog, hooks, CI with the ADR guard, protected main, CHANGELOG."
+    },
+    {
+      "title": "M1 — The studio page",
+      "description": "samanthabreak.com presents the studio and its apps as a calm social profile, light by day and dark by night."
+    },
+    {
+      "title": "M2 — Real content",
+      "description": "Every card and update says something true: real news from each app, a page or link per app, a way to follow without an account."
+    },
+    {
+      "title": "Quality",
+      "description": "Accessibility, performance, privacy and audits."
+    }
+  ],
+  "tickets": [
+    {
+      "id": "T-001",
+      "type": "story",
+      "title": "Present the studio as a calm social profile at samanthabreak.com",
+      "priority": "P1",
+      "size": "L",
+      "labels": [
+        "frontend",
+        "brand",
+        "content"
+      ],
+      "milestone": "M1 — The studio page",
+      "state": "closed",
+      "refs": [
+        "59ec10e",
+        "7048334",
+        "2d35f23",
+        "7241b21",
+        "7ce28d7",
+        "dc8defa"
+      ],
+      "sections": {
+        "Story": "As a visitor, I want to see at a glance what Samantha Break makes and how it thinks, so that I trust its apps before they are out.",
+        "Context": "Done with the user on 2026-12-08, before this backlog existed; recorded here so the history starts complete. Inspired by the layout where the menu is part of the background and the edges look painted in watercolour.",
+        "Design/technical notes": [
+          "Sky hero with the menu inside it, watercolour waves that undulate, a profile, pinned apps, an updates feed without likes or counters, a values band.",
+          "In-page links glide with an eased scroll; buttons press and ripple; every animation stops under prefers-reduced-motion.",
+          "The page follows Farola's hours (hourAt): light and warm from dawn to sunset, dark at dusk and night; the nook, the bio's emoji and the palette change with it. Night without JavaScript; ?hora= previews an hour.",
+          "Brand: the name in Great Vibes as outlines in the menu; the white poncho as the small icon, for now (T-006)."
+        ]
+      },
+      "acceptance": [
+        "Given a phone 390 px wide, when the page opens, then the nook and the icons keep their proportions.",
+        "Given the clock between 05:30 and 19:30, when the page opens, then it is light and shows that hour's nook; otherwise it is dark.",
+        "Given reduced motion, when the page opens, then nothing moves and links jump without gliding.",
+        "Given the four apps, when they are shown, then each says «En construcción» and none is a link that goes nowhere."
+      ]
+    },
+    {
+      "id": "T-002",
+      "type": "task",
+      "title": "Bring the repo up to the shared standard",
+      "priority": "P1",
+      "size": "S",
+      "labels": [
+        "infra",
+        "docs"
+      ],
+      "milestone": "M0 — Base",
+      "state": "open",
+      "refs": [
+        "~/Documents/personal/estandar/README.md",
+        "~/Documents/personal/core/context/mejoras-compartidas.md"
+      ],
+      "sections": {
+        "Goal": "Give the landing the same guarantees as the apps, so that it stops being committed straight to main without checks.",
+        "Context": "Until 2026-12-08 every change went straight to main with no hooks or CI. Core added the landing to the estandar repo (apps.json); `estandar check landing-page` lists what is missing.",
+        "Scope": [
+          "`estandar sync landing-page` (adr-check.mjs, no-ai-attribution.sh, commit-format.sh, .githooks/commit-msg) and `git config core.hooksPath .githooks`.",
+          "A CI workflow with the ADR guard (templates/ci-adr-guard.yml), the no-attribution check and an HTML check.",
+          "CLAUDE.md, CHANGELOG.md, docs/README.md, docs/adr/ (index, template, first ADRs: hosting on GitHub Pages, the hour-based palette, the brand assets) and docs/process/WORKFLOW.md.",
+          "Protect main the way the apps do on GitHub Free (protect-main.sh)."
+        ],
+        "Core (2026-12-08)": [
+          "Applies: estandar sync, core.hooksPath, the CI from templates/ci-adr-guard.yml, CLAUDE.md, CHANGELOG, docs/adr and WORKFLOW.md.",
+          "Does not apply to a static site: packages/core, layer rules, knip, e2e, use cases or any script that needs package.json. There is no package.json, so hooksPath is set by hand; an ADR records what was left out and why.",
+          "Protect main with scripts/protect-main.sh taken from qiuar-scan (estandar/README.md §4): no force push, no deletion, CI required, never linear history (Segmenta ADR-0040). The repo is public, so GitHub branch rules apply; set up with gh and the user’s OK."
+        ]
+      },
+      "acceptance": [
+        "`estandar check landing-page` reports nothing missing.",
+        "A commit message with AI attribution or without `Refs: T-NNN` is rejected by the hook and by CI.",
+        "A direct push to main is refused; changes arrive through a branch merged with --no-ff."
+      ]
+    },
+    {
+      "id": "T-003",
+      "type": "story",
+      "title": "Show real updates from each app instead of «Construyéndose»",
+      "priority": "P2",
+      "size": "M",
+      "labels": [
+        "content",
+        "frontend"
+      ],
+      "milestone": "M2 — Real content",
+      "state": "open",
+      "refs": [
+        "index.html (feed)",
+        "<app>/CHANGELOG.md"
+      ],
+      "sections": {
+        "Story": "As a visitor, I want to read what changed in each app lately, so that I know they are alive and what is coming.",
+        "Context": "The made-up posts were removed on 2026-12-08; today the feed has one pinned «Construyéndose…» post. Each app keeps a CHANGELOG.md for users.",
+        "Out of scope": "Likes, counters, comments or any tracking of who reads.",
+        "Design/technical notes": "Decide whether posts are written by hand or generated from the CHANGELOGs at publish time; the page has no build step today.",
+        "Core (2026-12-08)": "Nothing published can be read: each app has only its CHANGELOG.md, in English, by milestone (farola 0.1.0-beta.1 2026-12-08; segmenta Keep a Changelog with [Unreleased]; follow-me M1 in progress; qiuar-scan M0 2026-12-04, M1 in progress). Proposal, pending the user: copy by hand at publish time, translated and short, one line per app with its date.",
+        "Decision (2026-12-09)": "Approved: posts are copied by hand at publish time, short, one line per app with its real date. The English version of the page (T-008) carries them in English too."
+      },
+      "acceptance": [
+        "Given an app with a user-facing change in its CHANGELOG, when the page is published, then a post with that change and its real date appears under that app.",
+        "Given no updates yet for an app, when the feed is shown, then nothing is invented for it.",
+        "Given the feed, when it is read, then posts are newest first and every date is true."
+      ]
+    },
+    {
+      "id": "T-004",
+      "type": "story",
+      "title": "Open each app's own page from its card",
+      "priority": "P2",
+      "size": "M",
+      "labels": [
+        "frontend",
+        "content"
+      ],
+      "milestone": "M2 — Real content",
+      "state": "open",
+      "refs": [
+        "~/Documents/personal/core/context/samantha-break.md"
+      ],
+      "sections": {
+        "Story": "As a visitor, I want to tap an app and learn more or get it, so that the card leads somewhere.",
+        "Context": "Each app gets its own site, by default at <app>.samanthabreak.com, with its privacy policy and store links. Until one exists, its card stays «En construcción» and is not a link.",
+        "Design/technical notes": "Only cards whose page exists become links; the badge changes from «En construcción» to the app's real state (store, desktop, beta).",
+        "Core (2026-12-08)": "No app has its own URL yet. Default is <app>.samanthabreak.com (QiuAR ADR-0024: qiuar.samanthabreak.com). Unknown whether the DNS records exist: ask the user. Until then cards are not links.",
+        "Decision (2026-12-09)": "Still unknown whether the subdomains exist. Meanwhile the cards gain a carousel of each app’s screenshots (T-009)."
+      },
+      "acceptance": [
+        "Given an app whose page exists, when its card is tapped, then that page opens.",
+        "Given an app without a page, when its card is shown, then it is not a link and says «En construcción».",
+        "Given a keyboard user, when tabbing through the cards, then only the linked ones take focus."
+      ]
+    },
+    {
+      "id": "T-005",
+      "type": "spike",
+      "title": "Does QiuAR Scan belong on the studio page, and under what name?",
+      "priority": "P2",
+      "size": "XS",
+      "labels": [
+        "content",
+        "brand"
+      ],
+      "milestone": "M2 — Real content",
+      "state": "open",
+      "refs": [
+        "qiuar-scan spike T-012",
+        "~/Documents/personal/core/context/samantha-break.md"
+      ],
+      "sections": {
+        "Question": "QiuAR Scan is a freemium service with plans and payments, unlike the three calm personal apps. Is it shown on the landing with them, and with which final name? This is the user's decision.",
+        "Timebox": "Until the user decides; the card stays as it is meanwhile.",
+        "Context": "Its name is provisional (TeselaQR and SiempreQR were mentioned, to check in INPI and social networks). Samantha Break is the studio, never an app's name.",
+        "Options to evaluate": [
+          "Keep it among the pinned apps, with its own tone.",
+          "Show it in a separate «Herramientas» row.",
+          "Leave it out until it is launched."
+        ],
+        "Deliverable": "An ADR with the decision and, if the card changes, a ticket for it.",
+        "Core (2026-12-08)": "Yes, QiuAR Scan is one of the studio’s four apps. Its name is still provisional (ADR-0009, ADR-0024; TeselaQR and SiempreQR pending INPI and social checks); the final name is the user’s decision (qiuar-scan T-012). Follow Me is provisional too.",
+        "Decision (2026-12-09)": "It stays on the page as one of the four apps, named QiuAR Scan for now. Revisit when qiuar-scan T-012 settles the final name."
+      },
+      "acceptance": [
+        "The ADR with the user's decision exists.",
+        "The card matches it."
+      ]
+    },
+    {
+      "id": "T-006",
+      "type": "spike",
+      "title": "Which is the studio's definitive small icon?",
+      "priority": "P2",
+      "size": "S",
+      "labels": [
+        "brand"
+      ],
+      "milestone": "M1 — The studio page",
+      "state": "open",
+      "refs": [
+        "img/samantha-break.svg",
+        "https://claude.ai/artifact/NXsS5W9ScMV2dftX81c9xg"
+      ],
+      "sections": {
+        "Question": "The favicon, the post avatar and the iPhone icon need a small mark; the whole calligraphic name does not fit. Which one? This is the user's decision.",
+        "Timebox": "Until the user decides; the white poncho stays meanwhile.",
+        "Context": "Samantha is the family's big, warm blanket that brings everyone together; Break is the pause. Tried on 2026-12-08: blanket sketches (pause, hug, folded, S), poncho sketches (white, pause, shared, woven S) and an «SB» monogram in Great Vibes, which the user turned down. The white poncho with a rose, lilac and lamp-yellow hem is the current one, «for now».",
+        "Options to evaluate": [
+          "Keep the white poncho.",
+          "Redraw it after the family's real blanket (its colours and pattern).",
+          "Another mark that pairs with the calligraphic name."
+        ],
+        "Deliverable": "An ADR with the chosen icon and the files rendered (SVG, 64 px, 180 px).",
+        "Core (2026-12-08)": "Core holds no decision on the studio icon; context only says each app has its own. The user decides; the white poncho stays meanwhile.",
+        "Decision (2026-12-09)": "Pending: the user does not know yet. The white poncho stays."
+      },
+      "acceptance": [
+        "The ADR exists and the icon is in place in the favicon, the post avatar and the iPhone icon."
+      ]
+    },
+    {
+      "id": "T-007",
+      "type": "spike",
+      "title": "How can someone follow the studio without an account or tracking?",
+      "priority": "P3",
+      "size": "S",
+      "labels": [
+        "privacy",
+        "content"
+      ],
+      "milestone": "M2 — Real content",
+      "state": "open",
+      "refs": [
+        "index.html («Seguinos», «Seguir novedades»)"
+      ],
+      "sections": {
+        "Question": "«Seguinos» and «Seguir novedades» only scroll to the feed today. What should following mean for a studio that promises no accounts and no telemetry?",
+        "Timebox": "Half a day.",
+        "Context": "Any option must keep the page's promise: nobody watching what you do.",
+        "Options to evaluate": [
+          "An RSS/Atom feed of the updates (T-003).",
+          "A mailing list on the studio's own mail (hola@samanthabreak.com), with explicit opt-in.",
+          "Links to the studio's social profiles.",
+          "Keep scrolling to the feed, and rename the buttons."
+        ],
+        "Deliverable": "An ADR and the tickets to build the chosen option.",
+        "Core (2026-12-08)": "Nothing is defined at studio level: no RSS, no mailing list. Only hola@samanthabreak.com (Google Workspace) exists. Option to propose: a static RSS/Atom feed written by hand with the updates, plus «escribinos a hola@ para que te avisemos».",
+        "Decision (2026-12-09)": "Direction: a news mail from newspaper@samanthabreak.com, which the user will create, with explicit opt-in and no open/click tracking. To settle in the ADR: how people sign up (mail to hola@ or newspaper@, no form with third-party scripts) and how they leave."
+      },
+      "acceptance": [
+        "The ADR with the recommendation exists and the user agreed to it.",
+        "The implementation tickets were created, or the buttons were renamed to say what they do."
+      ]
+    },
+    {
+      "id": "T-008",
+      "type": "story",
+      "title": "Offer the page in English as well as Spanish",
+      "priority": "P2",
+      "size": "M",
+      "labels": [
+        "content",
+        "frontend"
+      ],
+      "milestone": "M2 — Real content",
+      "state": "open",
+      "refs": [
+        "index.html"
+      ],
+      "sections": {
+        "Story": "As a visitor who does not read Spanish, I want the studio page in English, so that I understand what the apps are.",
+        "Context": "The user asked for it on 2026-12-09, «if it is set up that way». The page is one static file in Rioplatense Spanish; the apps keep their CHANGELOGs in English.",
+        "Design/technical notes": "A second static page (/en/) linked both ways with hreflang, and a language switch in the menu; the language is chosen by the visitor, never guessed from tracking. The hour-based palette and scenes are shared."
+      },
+      "acceptance": [
+        "Given the Spanish page, when the visitor picks English, then the same content opens in English and the choice is reachable back.",
+        "Given a search engine, when it reads either page, then hreflang points to the other.",
+        "Given the updates feed (T-003), when it is published, then each post exists in both languages."
+      ]
+    },
+    {
+      "id": "T-009",
+      "type": "story",
+      "title": "Show each app with a carousel of its best screenshots",
+      "priority": "P2",
+      "size": "M",
+      "labels": [
+        "frontend",
+        "content"
+      ],
+      "milestone": "M2 — Real content",
+      "state": "open",
+      "refs": [
+        "index.html (pinned apps)",
+        "<app> store screenshots"
+      ],
+      "sections": {
+        "Story": "As a visitor, I want to see what each app looks like, so that I want to try it.",
+        "Context": "The user asked on 2026-12-09 for the most commercial screenshots of each app, passing as a carousel, while the apps have no pages of their own (T-004).",
+        "Design/technical notes": "Plain HTML/CSS (scroll-snap) with gentle autoplay that stops on hover, focus or touch and is off under prefers-reduced-motion; dots and arrows usable by keyboard; images sized and lazy-loaded; real screenshots only, chosen with the user.",
+        "Out of scope": "Any third-party carousel library or tracking."
+      },
+      "acceptance": [
+        "Given an app with screenshots, when its card is shown, then its screenshots pass one by one and can be moved by hand.",
+        "Given prefers-reduced-motion, when the page loads, then nothing moves by itself.",
+        "Given a phone, when the carousel is shown, then the images keep their proportions and do not stretch."
+      ]
+    }
+  ]
+}

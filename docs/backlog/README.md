@@ -1,0 +1,27 @@
+# Backlog
+
+View generated from `tickets.json` with `node scripts/create-tickets.mjs --view`. Structure and rules: [PROCESS.md](PROCESS.md).
+
+## M1 — The studio page
+
+| Id | Type | Ticket | Priority | Size | Epic | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-001 | Story | Present the studio as a calm social profile at samanthabreak.com | P1 | L |  | done |
+| T-006 | Spike | Which is the studio's definitive small icon? | P2 | S |  | open |
+
+## M0 — Base
+
+| Id | Type | Ticket | Priority | Size | Epic | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-002 | Task | Bring the repo up to the shared standard | P1 | S |  | open |
+
+## M2 — Real content
+
+| Id | Type | Ticket | Priority | Size | Epic | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-003 | Story | Show real updates from each app instead of «Construyéndose» | P2 | M |  | open |
+| T-004 | Story | Open each app's own page from its card | P2 | M |  | open |
+| T-005 | Spike | Does QiuAR Scan belong on the studio page, and under what name? | P2 | XS |  | open |
+| T-007 | Spike | How can someone follow the studio without an account or tracking? | P3 | S |  | open |
+| T-008 | Story | Offer the page in English as well as Spanish | P2 | M |  | open |
+| T-009 | Story | Show each app with a carousel of its best screenshots | P2 | M |  | open |
