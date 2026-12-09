@@ -398,6 +398,34 @@
         "Given any other date, when the page opens, then the nook is as usual.",
         "Given prefers-reduced-motion, when the page opens, then the lights do not blink."
       ]
+    },
+    {
+      "id": "T-012",
+      "type": "bug",
+      "title": "Phone screenshots touch the top edge, and the English page shows them in Spanish",
+      "priority": "P2",
+      "size": "S",
+      "labels": [
+        "frontend",
+        "content"
+      ],
+      "milestone": "M1 — The studio page",
+      "state": "closed",
+      "refs": [
+        "img/capturas/",
+        "i18n/en.json"
+      ],
+      "sections": {
+        "Steps to reproduce": "Open «Las apps, por dentro» and pick QiuAR Scan: its header sits under the phone’s notch, at the very top. Switch to English: every screenshot is in Spanish.",
+        "Expected": "Each screen starts below a status bar, as on a real phone; the English page shows English screens where the app has them.",
+        "Actual": "The captures began at the app’s first pixel; the English page reused the Spanish captures.",
+        "Fix (2026-12-09)": "Phone captures get a status-bar band in the app’s own top colour. Farola and QiuAR Scan, which speak English, were captured again in English (img/capturas/en/); Farola’s second English screen is «Now», because its look picker shows the date in Spanish. Segmenta and Follow Me speak only Spanish, and the English page says so."
+      },
+      "acceptance": [
+        "Given any phone screenshot, when it is shown, then its header starts below the notch.",
+        "Given the English page, when Farola or QiuAR Scan is picked, then its screens are in English.",
+        "Given the English page, when Segmenta or Follow Me is picked, then the page says those apps speak only Spanish for now."
+      ]
     }
   ]
 }

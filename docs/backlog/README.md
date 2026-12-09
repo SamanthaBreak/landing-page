@@ -12,6 +12,7 @@ View generated from `tickets.json` with `node scripts/create-tickets.mjs --view`
 | T-009 | Story | Show each app with a carousel of its best screenshots | P2 | M |  | done |
 | T-010 | Bug | The menu button is cut on phones, and every tap leaves a blue box | P1 | XS |  | done |
 | T-011 | Story | Dress the nook for Christmas, from 1 December to 6 January | P2 | S |  | done |
+| T-012 | Bug | Phone screenshots touch the top edge, and the English page shows them in Spanish | P2 | S |  | done |
 
 ## M0 — Base
 

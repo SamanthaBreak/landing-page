@@ -8,7 +8,7 @@ The landing page for samanthabreak.com: one static HTML file, no build step. Ser
 - `img/rincon/navidad-{a,b}.png`: the Christmas overlay for the nook (lights, a little tree, the cat's hat), drawn on the same 130×134 grid and scaled 4×; `b` swaps which lights are on. Shown from 1 December to 6 January; preview with `?navidad=1`.
 - `img/samantha-break-wordmark.svg`: the Samantha Break logo, the name in Great Vibes (SIL Open Font License; option A of the calligraphy sketches) turned into outlines, so it needs no web font. The menu draws the same outlines inline, so they take the text colour: dark by day, cream by night.
 - `img/samantha-break.svg`: the small icon, for now the white poncho with a rose, lilac and lamp-yellow hem (Samantha is the family's big warm blanket; Break, the pause). Favicon and the avatar of the pinned post. `favicon.png` (64 px) and `apple-touch-icon.png` (180 px, full bleed) are it rendered to PNG.
-- `img/capturas/`: real screenshots of each app for «Las apps, por dentro», taken from each app's web build with sample data (phone 390 px wide, Segmenta at 1280×800), cropped and saved as WebP.
+- `img/capturas/`: real screenshots of each app for «Las apps, por dentro», taken from each app's web build with sample data (phone 390 px wide, Segmenta at 1280×800), cropped with a status-bar band on top and saved as WebP; `img/capturas/en/` holds the English captures of the apps that speak English (Farola, QiuAR Scan).
 - `img/` (the rest): each app's icon, copied from its repo (Farola `app/public/icon.svg`, Segmenta `app/src-tauri/icons/icon.svg`, Follow Me `app/assets/icon-foreground.svg` on its `#2e6b4f` background, QiuAR Scan `apps/web/public/icon.svg`).
 
 Preview: open `index.html` in a browser.
