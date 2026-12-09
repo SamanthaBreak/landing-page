@@ -1,21 +1,21 @@
 {
- "_comment": "Spanish → English for en/index.html. Each Spanish text must appear in index.html; scripts/build-en.mjs fails otherwise (ADR-0006).",
+ "_comment": "Spanish → English. es/index.html is the source; scripts/build-en.mjs writes the English page at the root, index.html. Each Spanish text must appear in es/index.html (ADR-0007).",
  "pairs": [
   [
-   "\"src\": \"img/capturas/farola-1.webp\"",
-   "\"src\": \"img/capturas/en/farola-1.webp\""
+   "\"src\": \"../img/capturas/farola-1.webp\"",
+   "\"src\": \"../img/capturas/en/farola-1.webp\""
   ],
   [
-   "{\"src\": \"img/capturas/farola-2.webp\", \"t\": \"A tu manera\", \"d\": \"Elegís si el diario se ve cálido, con el rincón, o sobrio, como una hoja limpia.\"}",
-   "{\"src\": \"img/capturas/en/farola-2.webp\", \"t\": \"One thing, now\", \"d\": \"Your next step with a timer, and a place to empty your head.\"}"
+   "{\"src\": \"../img/capturas/farola-2.webp\", \"t\": \"A tu manera\", \"d\": \"Elegís si el diario se ve cálido, con el rincón, o sobrio, como una hoja limpia.\"}",
+   "{\"src\": \"../img/capturas/en/farola-2.webp\", \"t\": \"One thing, now\", \"d\": \"Your next step with a timer, and a place to empty your head.\"}"
   ],
   [
-   "\"src\": \"img/capturas/qiuar-1.webp\"",
-   "\"src\": \"img/capturas/en/qiuar-1.webp\""
+   "\"src\": \"../img/capturas/qiuar-1.webp\"",
+   "\"src\": \"../img/capturas/en/qiuar-1.webp\""
   ],
   [
-   "\"src\": \"img/capturas/qiuar-2.webp\"",
-   "\"src\": \"img/capturas/en/qiuar-2.webp\""
+   "\"src\": \"../img/capturas/qiuar-2.webp\"",
+   "\"src\": \"../img/capturas/en/qiuar-2.webp\""
   ],
   [
    "Capturas reales, con datos de ejemplo. Todo sigue en construcción.",
@@ -34,8 +34,8 @@
    "Samantha Break makes calm, private apps: Farola, Segmenta, Follow Me and QiuAR Scan. No accounts, no telemetry."
   ],
   [
-   "<a class=\"lang\" href=\"en/\" hreflang=\"en\" lang=\"en\">English</a>",
-   "<a class=\"lang\" href=\"../\" hreflang=\"es\" lang=\"es\">Español</a>"
+   "<a class=\"lang\" href=\"../\" hreflang=\"en\" lang=\"en\">English</a>",
+   "<a class=\"lang\" href=\"es/\" hreflang=\"es\" lang=\"es\">Español</a>"
   ],
   [
    ">Cómo trabajamos<",
