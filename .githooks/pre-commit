@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# No direct commits on main (ADR-0001).
+# No direct commits on main (ADR-0001), and the page still holds together (ADR-0003).
 set -e
 root="$(git rev-parse --show-toplevel)"
 "$root/scripts/protect-main.sh"
+. "$root/scripts/hook-env.sh"
+node "$root/scripts/check-site.mjs"
