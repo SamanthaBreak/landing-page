@@ -10,4 +10,5 @@ What changed for the person visiting samanthabreak.com, by milestone, in plain w
 - The page follows the hour outside: dawn, day and sunset are light and warm, dusk and night are dark, with Farola's window corner and an emoji in the bio for each moment. (2026-12-08)
 - Each app says «En construcción», and the feed says what is being built instead of showing made-up posts. (2026-12-08)
 - The pixel-art scene and the icons keep their proportions on phones. (2026-12-08)
+- «Las apps, por dentro»: a tab per app with its real screens passing slowly, in a phone or a laptop; each pinned app links to it. (2026-12-09)
 - Motion stops for anyone who asks their system for less of it.
