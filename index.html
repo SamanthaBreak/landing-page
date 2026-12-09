@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Samantha Break · Apps tranquilas y privadas</title>
 <meta name="description" content="Samantha Break hace apps tranquilas y privadas: Farola, Segmenta, Follow Me y QiuAR Scan. Sin cuentas ni telemetría.">
+<link rel="alternate" hreflang="es" href="https://samanthabreak.com/">
+<link rel="alternate" hreflang="en" href="https://samanthabreak.com/en/">
 <link rel="icon" href="img/samantha-break.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -62,6 +64,9 @@
   nav ul { list-style: none; display: flex; gap: 22px; margin: 0 0 0 auto; padding: 0; font-size: 15px; }
   nav ul a { text-decoration: none; opacity: .8; }
   nav ul a:hover { opacity: 1; }
+  .lang, .pill { white-space: nowrap; }
+  .lang { text-decoration: none; font-size: 14px; opacity: .8; margin-left: -10px; }
+  .lang:hover { opacity: 1; text-decoration: underline; }
   .pill { padding: 8px 16px; border-radius: 999px; background: #ffffff1c; border: 1px solid #ffffff30; text-decoration: none; font-size: 15px; backdrop-filter: blur(6px); }
 
   .hero-inner { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 48px 24px 0; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
@@ -210,9 +215,14 @@
     .cta { justify-content: center; }
     .scene { margin: 0 auto; max-width: 360px; }
     nav ul { display: none; }
-    nav .pill { margin-left: auto; }
+    nav .lang { margin-left: auto; }
+    nav .lang ~ .pill { margin-left: 0; }
+    nav { gap: 16px; padding-inline: 18px; }
+    .wordmark { height: 30px; }
     .apps, .values-inner { grid-template-columns: 1fr; }
   }
+  /* very narrow phones: «Seguir novedades» is right below, so the menu drops its pill */
+  @media (max-width: 360px) { nav .pill { display: none; } }
   @media (prefers-reduced-motion: no-preference) {
     .wash { animation: drift 18s ease-in-out infinite alternate; }
     .wash.b { animation-duration: 24s; }
@@ -266,6 +276,7 @@
       <li><a href="#novedades">Novedades</a></li>
       <li><a href="#valores">Cómo trabajamos</a></li>
     </ul>
+    <a class="lang" href="en/" hreflang="en" lang="en">English</a>
     <a class="pill" href="#novedades">Seguinos</a>
   </nav>
 
@@ -409,7 +420,7 @@
 </script>
 
 <script>
-// T-009 sketch: «Las apps, por dentro». One tab per app; its screens pass slowly, step by step.
+// «Las apps, por dentro» (T-009). One tab per app; its screens pass slowly, step by step.
 (() => {
   const APPS = [{"id": "farola", "name": "Farola", "icon": "img/farola.svg", "icoBg": "#1b2140", "tint": "#8fa4e0", "kind": "phone", "lead": "Un diario privado que vive en tu teléfono, cifrado y sin cuentas.", "shots": [{"src": "img/capturas/farola-1.webp", "t": "El rincón", "d": "Tu ventana cambia con la hora de afuera, con quien mira y su mascota."}, {"src": "img/capturas/farola-2.webp", "t": "A tu manera", "d": "Elegís si el diario se ve cálido, con el rincón, o sobrio, como una hoja limpia."}]}, {"id": "segmenta", "name": "Segmenta", "icon": "img/segmenta.svg", "icoBg": "#fff", "tint": "#f2c46d", "kind": "desk", "lead": "Rutinas por bloques, cada paso con su tiempo exacto y un reloj que flota.", "shots": [{"src": "img/capturas/segmenta-1.webp", "t": "Plantillas", "d": "Empezás de cero o desde una plantilla: cocina, entrenamiento, HIIT."}, {"src": "img/capturas/segmenta-2.webp", "t": "Cada paso, su tiempo", "d": "Bloques y tareas que suman justo la duración que buscás."}, {"src": "img/capturas/segmenta-3.webp", "t": "En curso", "d": "Lo planeado contra lo real, tarea por tarea, mientras avanzás."}]}, {"id": "follow-me", "name": "Follow Me", "icon": "img/follow-me.svg", "icoBg": "#2e6b4f", "tint": "#a8d8c0", "kind": "phone", "lead": "Las rutinas que te pasa tu coach, con cada ejercicio explicado y una guía mientras entrenás.", "shots": [{"src": "img/capturas/follow-me-1.webp", "t": "Tu entrenamiento", "d": "Movilidad, gimnasio y running, todo guardado en tu teléfono."}, {"src": "img/capturas/follow-me-2.webp", "t": "La lista del profe", "d": "Pegás la lista y queda ordenada, con un dibujo y un video por ejercicio."}]}, {"id": "qiuar", "name": "QiuAR Scan", "icon": "img/qiuar.svg", "icoBg": "#fff", "tint": "#f0a8b8", "kind": "phone", "lead": "Códigos QR para siempre: aunque termine tu plan, siguen funcionando.", "shots": [{"src": "img/capturas/qiuar-1.webp", "t": "Tus QR", "d": "Todos en un lugar, con lo que usaste de tu plan a la vista."}, {"src": "img/capturas/qiuar-2.webp", "t": "Crear y compartir", "d": "Un QR en segundos, listo para compartir en PNG o SVG."}]}];
   const box = document.querySelector('.inside'), stage = box.querySelector('.inside-stage');

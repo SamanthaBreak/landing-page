@@ -1,0 +1,245 @@
+{
+ "_comment": "Spanish → English for en/index.html. Each Spanish text must appear in index.html; scripts/build-en.mjs fails otherwise (ADR-0006).",
+ "pairs": [
+  [
+   "<html lang=\"es\">",
+   "<html lang=\"en\">"
+  ],
+  [
+   "Samantha Break · Apps tranquilas y privadas",
+   "Samantha Break · Calm, private apps"
+  ],
+  [
+   "Samantha Break hace apps tranquilas y privadas: Farola, Segmenta, Follow Me y QiuAR Scan. Sin cuentas ni telemetría.",
+   "Samantha Break makes calm, private apps: Farola, Segmenta, Follow Me and QiuAR Scan. No accounts, no telemetry."
+  ],
+  [
+   "<a class=\"lang\" href=\"en/\" hreflang=\"en\" lang=\"en\">English</a>",
+   "<a class=\"lang\" href=\"../\" hreflang=\"es\" lang=\"es\">Español</a>"
+  ],
+  [
+   ">Cómo trabajamos<",
+   ">How we work<"
+  ],
+  [
+   ">Seguinos<",
+   ">Follow us<"
+  ],
+  [
+   "Apps tranquilas,<br>para que <em>lo tuyo</em> siga siendo tuyo.",
+   "Calm apps,<br>so that <em>what’s yours</em> stays yours."
+  ],
+  [
+   "Hacemos herramientas chicas y cuidadas: sin cuentas, sin publicidad y sin nadie mirando lo que hacés.",
+   "We make small, careful tools: no accounts, no ads, and nobody watching what you do."
+  ],
+  [
+   ">Conocé las apps<",
+   ">Meet the apps<"
+  ],
+  [
+   ">Ver novedades<",
+   ">See what’s new<"
+  ],
+  [
+   "Pixel art: una persona y su gato miran el mar desde una ventana.",
+   "Pixel art: a person and their cat look out at the sea from a window."
+  ],
+  [
+   "@samanthabreak · estudio de apps",
+   "@samanthabreak · app studio"
+  ],
+  [
+   ">Seguir novedades<",
+   ">Follow the news<"
+  ],
+  [
+   "Apps privadas y sin apuro, hechas en Argentina. Lo que guardás vive en tu dispositivo, no en el nuestro.",
+   "Private, unhurried apps, made in Argentina. What you keep lives on your device, not on ours."
+  ],
+  [
+   "🔒 Sin cuentas ni telemetría",
+   "🔒 No accounts, no telemetry"
+  ],
+  [
+   "aria-label=\"Secciones\"",
+   "aria-label=\"Sections\""
+  ],
+  [
+   ">Novedades<",
+   ">News<"
+  ],
+  [
+   ">Valores<",
+   ">Values<"
+  ],
+  [
+   "📌 Fijadas",
+   "📌 Pinned"
+  ],
+  [
+   "Un diario privado que vive en tu teléfono, cifrado y sin cuentas.",
+   "A private journal that lives on your phone, encrypted and with no account."
+  ],
+  [
+   "Rutinas por bloques, cada paso con su tiempo exacto y un reloj que flota.",
+   "Routines in blocks, each step with its exact time and a floating clock."
+  ],
+  [
+   "Las rutinas que te pasa tu coach, con cada ejercicio explicado y una guía mientras entrenás.",
+   "The routines your coach gives you, with every exercise explained and a guide while you train."
+  ],
+  [
+   "Códigos QR para siempre: aunque termine tu plan, siguen funcionando.",
+   "QR codes for good: even when your plan ends, they keep working."
+  ],
+  [
+   "En construcción",
+   "Under construction"
+  ],
+  [
+   "Ver por dentro →",
+   "See inside →"
+  ],
+  [
+   "📱 Las apps, por dentro",
+   "📱 The apps, inside"
+  ],
+  [
+   "aria-label=\"Capturas de las apps\"",
+   "aria-label=\"App screenshots\""
+  ],
+  [
+   "aria-label=\"Elegí una app\"",
+   "aria-label=\"Pick an app\""
+  ],
+  [
+   "Capturas reales, con datos de ejemplo. Todo sigue en construcción.",
+   "Real screenshots, in Spanish and with sample data. Everything is still being built."
+  ],
+  [
+   ">Pausar<",
+   ">Pause<"
+  ],
+  [
+   "userPaused ? 'Seguir' : 'Pausar'",
+   "userPaused ? 'Resume' : 'Pause'"
+  ],
+  [
+   "\"t\": \"El rincón\"",
+   "\"t\": \"The nook\""
+  ],
+  [
+   "Tu ventana cambia con la hora de afuera, con quien mira y su mascota.",
+   "Your window follows the hour outside, with whoever looks out and their pet."
+  ],
+  [
+   "\"t\": \"A tu manera\"",
+   "\"t\": \"Your way\""
+  ],
+  [
+   "Elegís si el diario se ve cálido, con el rincón, o sobrio, como una hoja limpia.",
+   "Choose a warm journal with the nook, or a plain one, like a clean sheet."
+  ],
+  [
+   "\"t\": \"Plantillas\"",
+   "\"t\": \"Templates\""
+  ],
+  [
+   "Empezás de cero o desde una plantilla: cocina, entrenamiento, HIIT.",
+   "Start from scratch or from a template: cooking, training, HIIT."
+  ],
+  [
+   "\"t\": \"Cada paso, su tiempo\"",
+   "\"t\": \"Every step, its time\""
+  ],
+  [
+   "Bloques y tareas que suman justo la duración que buscás.",
+   "Blocks and tasks that add up to exactly the time you want."
+  ],
+  [
+   "\"t\": \"En curso\"",
+   "\"t\": \"In progress\""
+  ],
+  [
+   "Lo planeado contra lo real, tarea por tarea, mientras avanzás.",
+   "Planned against actual, task by task, as you go."
+  ],
+  [
+   "\"t\": \"Tu entrenamiento\"",
+   "\"t\": \"Your training\""
+  ],
+  [
+   "Movilidad, gimnasio y running, todo guardado en tu teléfono.",
+   "Mobility, gym and running, all kept on your phone."
+  ],
+  [
+   "\"t\": \"La lista del profe\"",
+   "\"t\": \"Your coach’s list\""
+  ],
+  [
+   "Pegás la lista y queda ordenada, con un dibujo y un video por ejercicio.",
+   "Paste the list and it comes out tidy, with a drawing and a video for each exercise."
+  ],
+  [
+   "\"t\": \"Tus QR\"",
+   "\"t\": \"Your QR codes\""
+  ],
+  [
+   "Todos en un lugar, con lo que usaste de tu plan a la vista.",
+   "All in one place, with how much of your plan you have used in sight."
+  ],
+  [
+   "\"t\": \"Crear y compartir\"",
+   "\"t\": \"Create and share\""
+  ],
+  [
+   "Un QR en segundos, listo para compartir en PNG o SVG.",
+   "A QR code in seconds, ready to share as PNG or SVG."
+  ],
+  [
+   "🗞️ Novedades",
+   "🗞️ News"
+  ],
+  [
+   "📌 Fijado<",
+   "📌 Pinned<"
+  ],
+  [
+   "Estamos construyendo esto, sin apuro. Acá vas a ver las novedades de cada app a medida que salgan.",
+   "We are building this, without hurry. Each app’s news will show up here as it comes out."
+  ],
+  [
+   "Construyéndose…",
+   "Being built…"
+  ],
+  [
+   "<h3>Sin cuentas</h3>",
+   "<h3>No accounts</h3>"
+  ],
+  [
+   "Abrís la app y la usás. No te pedimos mail ni contraseña.",
+   "You open the app and use it. We never ask for an email or a password."
+  ],
+  [
+   "Lo tuyo, en tu dispositivo",
+   "What’s yours, on your device"
+  ],
+  [
+   "Tus datos viven con vos, cifrados. Si sincronizás, es con tu propia nube.",
+   "Your data lives with you, encrypted. If you sync, it is with your own cloud."
+  ],
+  [
+   "<h3>Sin apuro</h3>",
+   "<h3>No rush</h3>"
+  ],
+  [
+   "Sin notificaciones que te persiguen ni contadores. Apps que se usan y se dejan.",
+   "No notifications chasing you, no counters. Apps you use and then put down."
+  ],
+  [
+   "hecho con calma en Argentina",
+   "made calmly in Argentina"
+  ]
+ ]
+}

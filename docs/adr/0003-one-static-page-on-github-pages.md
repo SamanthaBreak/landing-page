@@ -4,6 +4,7 @@
 - **Date:** 2026-12-09
 - **Applies to:** `CNAME`, `.nojekyll`, `scripts/check-site.mjs`
 - **Enforced by:** ci
+- **Amended by:** ADR-0006
 
 ## Context
 
