@@ -10,6 +10,7 @@ View generated from `tickets.json` with `node scripts/create-tickets.mjs --view`
 | T-006 | Spike | Which is the studio's definitive small icon? | P2 | S |  | open |
 | T-008 | Story | Offer the page in English as well as Spanish | P2 | M |  | done |
 | T-009 | Story | Show each app with a carousel of its best screenshots | P2 | M |  | done |
+| T-010 | Bug | The menu button is cut on phones, and every tap leaves a blue box | P1 | XS |  | done |
 
 ## M0 — Base
 
