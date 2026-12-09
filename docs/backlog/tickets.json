@@ -104,7 +104,7 @@
         "docs"
       ],
       "milestone": "M0 — Base",
-      "state": "open",
+      "state": "closed",
       "refs": [
         "~/Documents/personal/estandar/README.md",
         "~/Documents/personal/core/context/mejoras-compartidas.md"
@@ -122,12 +122,13 @@
           "Applies: estandar sync, core.hooksPath, the CI from templates/ci-adr-guard.yml, CLAUDE.md, CHANGELOG, docs/adr and WORKFLOW.md.",
           "Does not apply to a static site: packages/core, layer rules, knip, e2e, use cases or any script that needs package.json. There is no package.json, so hooksPath is set by hand; an ADR records what was left out and why.",
           "Protect main with scripts/protect-main.sh taken from qiuar-scan (estandar/README.md §4): no force push, no deletion, CI required, never linear history (Segmenta ADR-0040). The repo is public, so GitHub branch rules apply; set up with gh and the user’s OK."
-        ]
+        ],
+        "Decision (2026-12-09)": "GitHub protects main with a ruleset: no force push and no deletion. CI is not required yet, because that would refuse the local --no-ff merges pushed to main and force pull requests; the maintainer will decide later. Direct commits on main are refused locally by the pre-commit hook (ADR-0001)."
       },
       "acceptance": [
         "`estandar check landing-page` reports nothing missing.",
         "A commit message with AI attribution or without `Refs: T-NNN` is rejected by the hook and by CI.",
-        "A direct push to main is refused; changes arrive through a branch merged with --no-ff."
+        "A direct commit on main is refused by the hook; changes arrive through a branch merged with --no-ff, and GitHub refuses force pushes to main and its deletion."
       ]
     },
     {
