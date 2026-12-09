@@ -13,7 +13,7 @@ View generated from `tickets.json` with `node scripts/create-tickets.mjs --view`
 
 | Id | Type | Ticket | Priority | Size | Epic | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-002 | Task | Bring the repo up to the shared standard | P1 | S |  | open |
+| T-002 | Task | Bring the repo up to the shared standard | P1 | S |  | done |
 
 ## M2 — Real content
 

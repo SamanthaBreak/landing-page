@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Managed by SamanthaBreak/estandar: do not edit in the app; change it in estandar and run `estandar sync`.
+# Checks the commit message: no AI attribution, conventional format, and the ADR guard.
+set -e
+root="$(git rev-parse --show-toplevel)"
+# Loads node even when the shell loads nvm lazily (a GUI, a merge from an editor).
+. "$root/scripts/hook-env.sh"
+"$root/scripts/no-ai-attribution.sh" "$1"
+"$root/scripts/commit-format.sh" "$1"
+# Strict once the app adds docs/adr/.strict (see docs/adr-guard.md in SamanthaBreak/estandar).
+node "$root/scripts/adr-check.mjs" commit-msg "$1"
